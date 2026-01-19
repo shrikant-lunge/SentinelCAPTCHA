@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML-Based Intelligent CAPTCHA Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="18" fill="none" stroke="url(#gradient)" stroke-width="3"/>
+                    <path d="M12 20 L18 26 L28 14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea"/>
+                            <stop offset="100%" style="stop-color:#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Sentinel CAPTCHA</h1>
+            </div>
+            <p class="subtitle">ML-Powered Bot Detection • Zero User Friction</p>
+        </header>
+
+        <!-- Demo Form -->
+        <div class="demo-card">
+            <div class="card-header">
+                <h2>Try the Demo</h2>
+                <p>Interact naturally with this form. Our AI analyzes your behavior invisibly.</p>
+            </div>
+
+            <form id="demoForm" class="demo-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Type your message here..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Submit Form</span>
+                    <span class="btn-loader" style="display: none;">
+                        <svg class="spinner" viewBox="0 0 50 50">
+                            <circle cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                        </svg>
+                        Analyzing...
+                    </span>
+                </button>
+            </form>
+
+            <!-- Behavior Tracker Display -->
+            <div class="behavior-tracker" id="behaviorTracker">
+                <h3>Live Behavior Analysis</h3>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <span class="metric-label">Mouse Moves</span>
+                        <span class="metric-value" id="mouseCount">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Clicks</span>
+                        <span class="metric-value" id="clickCount">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Keystrokes</span>
+                        <span class="metric-value" id="keystrokeCount">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Time (s)</span>
+                        <span class="metric-value" id="timeCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Display -->
+        <div class="result-card" id="resultCard" style="display: none;">
+            <div class="result-content">
+                <div class="result-icon" id="resultIcon"></div>
+                <h3 id="resultTitle"></h3>
+                <p id="resultMessage"></p>
+                <div class="result-details" id="resultDetails"></div>
+                <button class="reset-btn" onclick="resetDemo()">Try Again</button>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h3>How It Works</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">📊</div>
+                    <h4>Behavior Tracking</h4>
+                    <p>Monitors mouse movements, clicks, keystrokes, and scrolling patterns invisibly.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🧠</div>
+                    <h4>ML Analysis</h4>
+                    <p>Random Forest classifier trained on 1000+ human and bot behavior samples.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⚡</div>
+                    <h4>Real-time Decision</h4>
+                    <p>Instant verification with 95%+ accuracy and minimal false positives.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with Machine Learning • No Traditional CAPTCHA Required</p>
+            <p class="tech-stack">Flask + Scikit-learn + Random Forest</p>
+        </footer>
+    </div>
+
+    <script src="captcha.js"></script>
+</body>
+</html>

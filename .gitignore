@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+
+# PyCharm IDE files
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# ML models
+*.pkl
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
